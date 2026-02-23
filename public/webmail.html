@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webmail - TPT Email Provider</title>
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/webmail.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div id="app" class="webmail-app">
+    <!-- Sidebar -->
+    <aside class="webmail-sidebar">
+      <div class="sidebar-header">
+        <button class="btn btn-primary btn-compose" onclick="webmail.compose()">
+          <i class="fas fa-pen"></i> Compose
+        </button>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-folder="inbox" onclick="webmail.loadFolder('inbox')">
+          <i class="fas fa-inbox"></i>
+          <span>Inbox</span>
+          <span class="badge" id="inbox-count">0</span>
+        </a>
+        <a href="#" class="nav-item" data-folder="sent" onclick="webmail.loadFolder('sent')">
+          <i class="fas fa-paper-plane"></i>
+          <span>Sent</span>
+        </a>
+        <a href="#" class="nav-item" data-folder="drafts" onclick="webmail.loadFolder('drafts')">
+          <i class="fas fa-file"></i>
+          <span>Drafts</span>
+        </a>
+        <a href="#" class="nav-item" data-folder="spam" onclick="webmail.loadFolder('spam')">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span>Spam</span>
+        </a>
+        <a href="#" class="nav-item" data-folder="trash" onclick="webmail.loadFolder('trash')">
+          <i class="fas fa-trash"></i>
+          <span>Trash</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-folders" id="custom-folders">
+        <h4>My Folders</h4>
+        <!-- Custom folders loaded dynamically -->
+      </div>
+      
+      <div class="sidebar-footer">
+        <button class="btn btn-text" onclick="webmail.showFolderManager()">
+          <i class="fas fa-folder-plus"></i> Manage Folders
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="webmail-main">
+      <!-- Toolbar -->
+      <header class="webmail-toolbar">
+        <div class="toolbar-left">
+          <label class="checkbox-wrapper">
+            <input type="checkbox" id="select-all" onchange="webmail.toggleSelectAll()">
+            <span class="checkmark"></span>
+          </label>
+          <button class="btn btn-icon" onclick="webmail.refresh()" title="Refresh">
+            <i class="fas fa-sync-alt"></i>
+          </button>
+          <button class="btn btn-icon" onclick="webmail.deleteSelected()" title="Delete">
+            <i class="fas fa-trash"></i>
+          </button>
+          <button class="btn btn-icon" onclick="webmail.markAsRead()" title="Mark as read">
+            <i class="fas fa-envelope-open"></i>
+          </button>
+          <button class="btn btn-icon" onclick="webmail.markAsSpam()" title="Mark as spam">
+            <i class="fas fa-ban"></i>
+          </button>
+          <div class="dropdown">
+            <button class="btn btn-icon" title="Move to folder">
+              <i class="fas fa-folder"></i>
+            </button>
+            <div class="dropdown-menu" id="move-folder-menu">
+              <!-- Folders populated dynamically -->
+            </div>
+          </div>
+        </div>
+        
+        <div class="toolbar-right">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="email-search" placeholder="Search emails..." onkeyup="webmail.search(event)">
+          </div>
+          <span class="email-count" id="email-count">0 emails</span>
+        </div>
+      </header>
+
+      <!-- Email List -->
+      <div class="email-list-container" id="email-list">
+        <!-- Emails loaded dynamically -->
+        <div class="empty-state">
+          <i class="fas fa-inbox"></i>
+          <p>Select a folder to view emails</p>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <footer class="webmail-pagination" id="pagination">
+        <button class="btn btn-text" onclick="webmail.prevPage()" id="prev-btn" disabled>
+          <i class="fas fa-chevron-left"></i> Previous
+        </button>
+        <span class="page-info" id="page-info">Page 1 of 1</span>
+        <button class="btn btn-text" onclick="webmail.nextPage()" id="next-btn" disabled>
+          Next <i class="fas fa-chevron-right"></i>
+        </button>
+      </footer>
+    </main>
+
+    <!-- Email Reading Pane (Slide-over) -->
+    <div class="email-reading-pane" id="reading-pane">
+      <div class="reading-pane-header">
+        <div class="email-actions">
+          <button class="btn btn-icon" onclick="webmail.closeReadingPane()" title="Close">
+            <i class="fas fa-times"></i>
+          </button>
+          <button class="btn btn-icon" onclick="webmail.reply()" title="Reply">
+            <i class="fas fa-reply"></i>
+          </button>
+          <button class="btn btn-icon" onclick="webmail.replyAll()" title="Reply all">
+            <i class="fas fa-reply-all"></i>
+          </button>
+          <button class="btn btn-icon" onclick="webmail.forward()" title="Forward">
+            <i class="fas fa-share"></i>
+          </button>
+          <button class="btn btn-icon" onclick="webmail.deleteCurrent()" title="Delete">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="reading-pane-content" id="reading-content">
+        <!-- Email content loaded dynamically -->
+      </div>
+    </div>
+
+    <!-- Compose Modal -->
+    <div class="modal" id="compose-modal">
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h3>New Message</h3>
+          <button class="btn btn-icon" onclick="webmail.closeCompose()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        
+        <form class="compose-form" id="compose-form" onsubmit="webmail.sendEmail(event)">
+          <div class="form-group">
+            <label>To</label>
+            <input type="email" name="to" required multiple placeholder="recipient@example.com">
+          </div>
+          
+          <div class="form-group">
+            <label>Cc</label>
+            <input type="email" name="cc" multiple placeholder="cc@example.com">
+          </div>
+          
+          <div class="form-group">
+            <label>Bcc</label>
+            <input type="email" name="bcc" multiple placeholder="bcc@example.com">
+          </div>
+          
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" name="subject" required placeholder="Email subject">
+          </div>
+          
+          <div class="form-group">
+            <label>Message</label>
+            <div class="editor-toolbar">
+              <button type="button" onclick="webmail.formatText('bold')"><i class="fas fa-bold"></i></button>
+              <button type="button" onclick="webmail.formatText('italic')"><i class="fas fa-italic"></i></button>
+              <button type="button" onclick="webmail.formatText('underline')"><i class="fas fa-underline"></i></button>
+              <button type="button" onclick="webmail.formatText('insertUnorderedList')"><i class="fas fa-list-ul"></i></button>
+              <button type="button" onclick="webmail.formatText('insertOrderedList')"><i class="fas fa-list-ol"></i></button>
+              <button type="button" onclick="webmail.insertLink()"><i class="fas fa-link"></i></button>
+            </div>
+            <div class="rich-editor" id="email-body" contenteditable="true"></div>
+          </div>
+          
+          <div class="form-group">
+            <label>Attachments</label>
+            <div class="attachment-dropzone" id="attachment-dropzone">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Drag files here or click to upload</p>
+              <input type="file" id="attachments" multiple onchange="webmail.handleAttachments(event)">
+            </div>
+            <div class="attachment-list" id="attachment-list"></div>
+          </div>
+          
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="webmail.saveDraft()">
+              <i class="fas fa-save"></i> Save Draft
+            </button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-paper-plane"></i> Send
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/webmail.js"></script>
+</body>
+</html>

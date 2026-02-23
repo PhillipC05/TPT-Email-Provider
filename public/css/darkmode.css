@@ -1,0 +1,425 @@
+/* ============================================
+   TPT Email Provider - Dark Mode Styles
+   ============================================ */
+
+/* Dark Mode Toggle Button */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: var(--font-size-lg);
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* Dark Mode Specific Overrides */
+[data-theme="dark"] {
+  /* Scrollbar */
+  ::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-gray-600);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gray-500);
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--color-primary-200);
+    color: var(--color-primary-dark);
+  }
+
+  /* Auth Layout */
+  .auth-layout {
+    background: linear-gradient(135deg, var(--color-gray-800) 0%, var(--bg-primary) 100%);
+  }
+
+  /* Cards */
+  .card {
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Tables */
+  .data-table th {
+    background-color: var(--bg-tertiary);
+  }
+
+  .data-table tbody tr:hover {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Form Inputs */
+  .form-input,
+  .form-textarea,
+  .form-select {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-medium);
+  }
+
+  .form-input:focus,
+  .form-textarea:focus,
+  .form-select:focus {
+    background-color: var(--bg-primary);
+  }
+
+  /* Rich Text Editor */
+  .editor-toolbar {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-medium);
+  }
+
+  .editor-content {
+    background-color: var(--bg-secondary);
+  }
+
+  /* Attachment Area */
+  .attachment-area {
+    border-color: var(--border-medium);
+    background-color: var(--bg-tertiary);
+  }
+
+  .attachment-area:hover {
+    background-color: var(--bg-secondary);
+  }
+
+  /* Recipient Chips */
+  .recipient-chip {
+    background-color: var(--color-primary-200);
+    color: var(--color-primary-dark);
+  }
+
+  /* Activity Icons */
+  .activity-icon.sent {
+    background-color: var(--color-primary-200);
+  }
+
+  .activity-icon.received {
+    background-color: var(--color-success-100);
+  }
+
+  .activity-icon.failed {
+    background-color: var(--color-error-100);
+  }
+
+  /* DNS Records */
+  .dns-records {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* API Key Display */
+  .api-key-display {
+    background-color: var(--color-primary-100);
+  }
+
+  /* Webhook Events */
+  .webhook-event {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Skeleton Loading */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--bg-tertiary) 25%,
+      var(--bg-secondary) 50%,
+      var(--bg-tertiary) 75%
+    );
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+
+  /* Toast */
+  .toast {
+    background-color: var(--bg-secondary);
+    box-shadow: var(--shadow-xl);
+  }
+
+  /* Code */
+  code {
+    background-color: var(--bg-tertiary);
+    color: var(--color-error-light);
+  }
+
+  pre {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Stats Cards */
+  .stat-icon.primary {
+    background-color: var(--color-primary-200);
+  }
+
+  .stat-icon.success {
+    background-color: var(--color-success-100);
+  }
+
+  .stat-icon.warning {
+    background-color: var(--color-warning-100);
+  }
+
+  .stat-icon.error {
+    background-color: var(--color-error-100);
+  }
+
+  /* Empty State */
+  .empty-state-icon {
+    color: var(--text-secondary);
+  }
+
+  /* Loading Screen */
+  .loading-screen {
+    background-color: var(--bg-primary);
+  }
+
+  /* Message Items */
+  .message-item:hover {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Attachment Items */
+  .attachment-item {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Template Preview */
+  .template-preview-header {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Settings Nav */
+  .settings-nav-item:hover {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Filters Bar */
+  .filters-bar {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Input Group */
+  .input-group .form-input {
+    background-color: var(--bg-secondary);
+  }
+
+  /* Search Input */
+  .search-input .form-input {
+    background-color: var(--bg-secondary);
+  }
+
+  /* Recent Activity */
+  .recent-activity {
+    background-color: var(--bg-secondary);
+  }
+
+  /* Compose Form */
+  .compose-form {
+    background-color: var(--bg-secondary);
+  }
+
+  /* Messages List */
+  .messages-list {
+    background-color: var(--bg-secondary);
+  }
+
+  /* Message Detail */
+  .message-detail {
+    background-color: var(--bg-secondary);
+  }
+
+  .message-detail-attachments {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Settings Section */
+  .settings-section {
+    background-color: var(--bg-secondary);
+  }
+
+  /* Card Footer */
+  .card-footer {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Nav Link Active */
+  .nav-link.active {
+    background-color: var(--color-primary-200);
+  }
+
+  /* Settings Nav Active */
+  .settings-nav-item.active {
+    background-color: var(--color-primary-200);
+  }
+
+  /* User Menu Hover */
+  .user-menu:hover {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Header Button Hover */
+  .header-btn:hover {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Theme Toggle Hover */
+  .theme-toggle:hover {
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Editor Button */
+  .editor-btn:hover {
+    background-color: var(--bg-secondary);
+  }
+
+  .editor-btn.active {
+    background-color: var(--color-primary-200);
+  }
+
+  /* Pagination Button */
+  .pagination-btn {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-medium);
+  }
+
+  .pagination-btn:hover:not(:disabled) {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-dark);
+  }
+
+  /* Tab */
+  .tab:hover {
+    color: var(--text-primary);
+  }
+
+  /* Page Tab */
+  .page-tab:hover {
+    color: var(--text-primary);
+  }
+
+  /* Scroll Top Button */
+  .scroll-top {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .scroll-top:hover {
+    background-color: var(--color-primary-light);
+  }
+
+  /* Alerts */
+  .alert-success {
+    background-color: var(--color-success-100);
+    border-color: var(--color-success-light);
+  }
+
+  .alert-warning {
+    background-color: var(--color-warning-100);
+    border-color: var(--color-warning-light);
+  }
+
+  .alert-error {
+    background-color: var(--color-error-100);
+    border-color: var(--color-error-light);
+  }
+
+  .alert-info {
+    background-color: var(--color-primary-100);
+    border-color: var(--color-primary-200);
+  }
+
+  /* Badges */
+  .badge-primary {
+    background-color: var(--color-primary-200);
+  }
+
+  .badge-success {
+    background-color: var(--color-success-100);
+  }
+
+  .badge-warning {
+    background-color: var(--color-warning-100);
+  }
+
+  .badge-error {
+    background-color: var(--color-error-100);
+  }
+
+  .badge-secondary {
+    background-color: var(--bg-tertiary);
+  }
+}
+
+/* Smooth theme transition */
+*,
+*::before,
+*::after {
+  transition: background-color var(--transition-fast),
+              border-color var(--transition-fast),
+              color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+/* Disable transitions on page load */
+.no-transitions *,
+.no-transitions *::before,
+.no-transitions *::after {
+  transition: none !important;
+}
+
+/* System Preference Detection */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --border-light: var(--color-gray-600);
+    --border-medium: var(--color-gray-700);
+    --border-dark: var(--color-gray-800);
+  }
+
+  .btn:focus-visible,
+  .form-input:focus,
+  .form-textarea:focus,
+  .form-select:focus,
+  .nav-link:focus,
+  .tab:focus {
+    outline-width: 3px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  [data-theme="dark"] *,
+  [data-theme="dark"] *::before,
+  [data-theme="dark"] *::after {
+    transition: none !important;
+  }
+}
